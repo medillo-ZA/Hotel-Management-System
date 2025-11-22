@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Edit Booking{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="form-container">
+    <h2>Edit Booking</h2>
+
+    <form method="POST">
+      <label>Room Type</label>
+      <select name="room_type" class="form-control">
+        <option {% if booking.room_type=='Single' %}selected{% endif %}>Single</option>
+        <option {% if booking.room_type=='Double' %}selected{% endif %}>Double</option>
+        <option {% if booking.room_type=='Suite' %}selected{% endif %}>Suite</option>
+      </select>
+
+      <label>Check-In</label>
+      <input type="date" class="form-control" name="check_in" value="{{ booking.check_in }}">
+
+      <label>Check-Out</label>
+      <input type="date" class="form-control" name="check_out" value="{{ booking.check_out }}">
+
+      <button class="form-btn">Save</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

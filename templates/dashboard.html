@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="section">
+  <h2>Your Bookings</h2>
+
+  {% if bookings %}
+  <table class="table">
+    <tr>
+      <th>Room</th>
+      <th>Check-In</th>
+      <th>Check-Out</th>
+      <th>Total</th>
+    </tr>
+
+    {% for b in bookings %}
+    <tr>
+      <td>{{ b.room_type }}</td>
+      <td>{{ b.check_in }}</td>
+      <td>{{ b.check_out }}</td>
+      <td>${{ b.total_price }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No bookings yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

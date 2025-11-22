@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+<h2>Payment</h2>
+
+{% if info %}
+    <p>Room: <strong>{{ info.room_type }}</strong></p>
+    <p>Dates: <strong>{{ info.check_in }}</strong> — <strong>{{ info.check_out }}</strong></p>
+    <p>Nights: <strong>{{ info.days }}</strong></p>
+    <p>Total: <strong>{{ info.total }}</strong></p>
+{% else %}
+    <p>No booking in progress.</p>
+{% endif %}
+
+<form action="{{ url_for('payment') }}" method="POST">
+    <label>Card number (simulated):</label>
+    <input type="text" name="card" required>
+
+    <label>CVV</label>
+    <input type="text" name="cvv" required>
+
+    <button class="btn" type="submit">Pay & Confirm</button>
+</form>
+{% endblock %}

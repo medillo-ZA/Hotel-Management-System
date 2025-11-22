@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<div class="page-container">
+
+    <h1 class="page-title">Admin Panel</h1>
+    <p class="admin-count">Active Admin Sessions: {{ active_admins }}</p>
+
+    <h2>Users</h2>
+    <table class="table">
+        <tr>
+            <th>ID</th><th>Username</th><th>Role</th><th>Name</th><th>Email</th>
+        </tr>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.role }}</td>
+            <td>{{ u.name or "-" }}</td>
+            <td>{{ u.email or "-" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Bookings</h2>
+    <table class="table">
+        <tr>
+            <th>ID</th><th>User</th><th>Room</th><th>Check-in</th><th>Check-out</th>
+            <th>Nights</th><th>Total</th><th>Actions</th>
+        </tr>
+
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.id }}</td>
+            <td>{{ b.user_id }}</td>
+            <td>{{ b.room_type }}</td>
+            <td>{{ b.check_in }}</td>
+            <td>{{ b.check_out }}</td>
+            <td>{{ b.nights }}</td>
+            <td>${{ b.total_price }}</td>
+            <td>
+                <a class="btn-small" href="{{ url_for('edit_booking', booking_id=b.id) }}">Edit</a>
+
+                <form action="{{ url_for('delete_booking', booking_id=b.id) }}" method="POST"
+                      style="display:inline-block;">
+                    <button class="btn-small danger" onclick="return confirm('Delete this booking?')">
+                        Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+{% endblock %}

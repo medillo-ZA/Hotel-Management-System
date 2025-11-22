@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Book a Room{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="form-container">
+    <h2>Book a Room</h2>
+
+    <form method="POST">
+      <label>Room Type</label>
+      <select name="room_type" class="form-control">
+        <option>Single</option>
+        <option>Double</option>
+        <option>Suite</option>
+      </select>
+
+      <label>Check-In</label>
+      <input type="date" class="form-control" name="check_in">
+
+      <label>Check-Out</label>
+      <input type="date" class="form-control" name="check_out">
+
+      <button class="form-btn">Confirm Booking</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

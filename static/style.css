@@ -1,0 +1,178 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #0f0f0f;
+  color: #fff;
+  min-height: 100vh;
+}
+
+header {
+  background-color: #111;
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #222;
+}
+
+header .logo {
+  color: gold;
+  font-size: 1.9em;
+  font-weight: 900;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 18px;
+  font-weight: 600;
+  font-size: 1.05em;
+}
+
+nav a:hover {
+  color: gold;
+}
+
+.hero {
+  background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80')
+    no-repeat center center/cover;
+  height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-content {
+  background: rgba(0, 0, 0, 0.65);
+  padding: 55px 75px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.hero-content h2 {
+  font-size: 2.9em;
+  margin-bottom: 12px;
+}
+
+.hero-content p {
+  font-size: 1.2em;
+  margin-bottom: 22px;
+}
+
+.btn {
+  background: #28a745;
+  padding: 14px 30px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+}
+
+.section {
+  padding: 70px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form-container {
+  background-color: #222;
+  padding: 40px 50px;
+  border-radius: 10px;
+  width: 380px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.07);
+}
+
+label {
+  display: block;
+  margin: 10px 0 5px;
+  color: gold;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #333;
+  color: white;
+}
+
+.form-control:focus {
+  outline: 2px solid gold;
+}
+
+.form-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #28a745;
+  border-radius: 6px;
+  font-weight: bold;
+  color: white;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.form-btn--red {
+  background: #c62828;
+}
+
+.table {
+  margin-top: 30px;
+  width: 90%;
+  border-collapse: collapse;
+  background: #222;
+  color: #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table th {
+  background: gold;
+  color: #111;
+  padding: 14px;
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid #333;
+}
+
+.flash {
+  width: 90%;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 15px auto;
+  text-align: center;
+  font-weight: bold;
+}
+
+.flash.success {
+  background: #1b5e20;
+}
+
+.flash.error {
+  background: #b71c1c;
+}
+
+.admin-wrapper {
+  width: 90%;
+  margin: 40px auto;
+  padding: 30px;
+  background: #1a1a1a;
+  border-radius: 12px;
+}
+
+.admin-wrapper h2 {
+  margin-bottom: 25px;
+  color: gold;
+  font-size: 2.2em;
+  text-align: center;
+}
